@@ -26,7 +26,7 @@ Remember: almost everything is case-sensitive! These commands access files in th
 | /has_item <item_name> | Checks that the player has at least 1x item. Sets `has_item_flag` to `false` if not, and `true` if so.
 | /give_task <task_name> | Assigns task called <task_name>. The task will have been pre-registered with all its properties ingame.
 | /complete_task <task_name> | Marks task called <task_name> complete.
-| /load_chat <character_name> <json_file_name (case sensitive)> | Add your dialogue's json file to the character's queue. When the player clicks on the character, the first chat in the character's queue will play. Use this to add dialogues that only occur after a certain point in the game.
+| /load_chat <character_name> <json_file_name> | Add your dialogue's json file to the character's queue. When the player clicks on the character, the first chat in the character's queue will play. Use this to add dialogues that only occur after a certain point in the game.
 | /load_phone_chat <phone_conversation_name> <json_file_name> | Same as above, but for text message conversations. The phone conversation name might be the character's name ("Jack"), or a group chat name (such as "Caleb, Nora, You".)
 | /die_roll <stat_name> <difficulty (easy, medium, hard)> | Rolls a 20-sided die, adds the player's stat and sets `die_roll_flag` to `true` or `false` depending on if the player passed the roll. Currently, difficulty "hard" requires a 17, "medium" a 13, and "easy" a 10.
 
