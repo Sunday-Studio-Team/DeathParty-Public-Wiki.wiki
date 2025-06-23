@@ -19,6 +19,8 @@ These will automatically link to ingame files that store the character's propert
 
 Remember: almost everything is case-sensitive! These commands access files in the game, so make sure to get the spelling and casing correct. (Of course we will add any files that you need, so if you're not sure if something exists in the game yet, just put it anyway and I'll add it as a file when it errors.)
 
+Also, if an input requires **multiple words**, wrap it in **double quotes (")**. Example: /load_task "Multi Word Task Name"
+
 | Command | Functionality
 | ---- | ---- 
 | /give_item <item_name> | Gives the player 1x item (if it is a valid item.)
