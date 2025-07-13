@@ -1,0 +1,1 @@
+The 3D Object Viewer is a UI Node that displays a 3D object that the player can interact with.
