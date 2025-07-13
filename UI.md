@@ -1,0 +1,1 @@
+This Sidebar has information of UI Components used in the Death Party Project. 
