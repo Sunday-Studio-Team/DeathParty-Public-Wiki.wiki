@@ -1,22 +1,31 @@
 **WORK IN PROGRESS**
 ***
-this is a step-by-step of how to get the Godot project on your computer and get updates as the game is developed
+this is a step-by-step of how to get the Godot project on your computer and get updates as the game is developed using GitHub
 
 if you have any questions about anything or think parts of this could be explained clearer, ask in the programming chat and we can help 🤓
 # setup
 ## 1: create a GitHub account
 sign up to GitHub [here](https://github.com/signup) - this is the service we use to back up our game files
 ## 2: download GitHub Desktop
-download GitHub Desktop [here](https://desktop.github.com/download) - this is the tool we use to sync game files from GitHub
+download GitHub Desktop [here](https://desktop.github.com/download) and install it - this is the tool we use to sync game files from GitHub
 ## 3: put your GitHub username/email address in the thread
 send either your GitHub username or email address the thread [here](https://discord.com/channels/1359297145911378000/1371272370697801808) and someone can invite you and give you permission to download the game files
 
 <img width="295" height="133" alt="image" src="https://github.com/user-attachments/assets/d5b13255-be06-43d5-895a-e641253aeba3" />
 
 ## 4: download Godot
-download Godot from [here](https://godotengine.org/download)
+download Godot from [here](https://godotengine.org/download) and install it
 ## 5: clone the project
+in Git, a 'repository' is basically just a collection of files that different users can update
+
+we can 'clone' a repository to download the files to our computer and get updates as changes are made by other ppl
+
+to do this, go to **file -> clone repository**
+
 <img width="381" height="146" alt="image" src="https://github.com/user-attachments/assets/87489206-e282-4fe0-9a3a-dad2f23eb04e" />
+
+then find DeathParty in the list (you can search if it isnt showing up)
+
 <img width="250" height="64" alt="image" src="https://github.com/user-attachments/assets/236a99c6-a186-46b9-a25d-851333f04ae5" />
 
 ## 6: import the project in Godot
