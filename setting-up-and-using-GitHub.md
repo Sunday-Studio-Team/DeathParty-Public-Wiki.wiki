@@ -7,7 +7,7 @@ if you have any questions about anything or think parts of this could be explain
 ## 1: create a GitHub account
 sign up to GitHub [here](https://github.com/signup) - this is the service we use to back up our game files
 ## 2: download GitHub Desktop
-download GitHub Desktop [here](https://desktop.github.com/download) and install it - this is the tool we use to sync game files from GitHub
+download GitHub Desktop [here](https://desktop.github.com/download) and install it - this is a tool for syncing files from GitHub
 ## 3: put your GitHub username/email address in the thread
 send either your GitHub username or email address in the thread [here](https://discord.com/channels/1359297145911378000/1371272370697801808) and someone can invite you and give you permission to download the game files
 
@@ -37,4 +37,4 @@ if there's a tickbox that says 'Edit now', tick that and click Import
 
 now the project should load :D
 
-# how to use
+# using GitHub
