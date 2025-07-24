@@ -16,7 +16,6 @@ send either your GitHub username or email address the thread [here](https://disc
 ## 5: clone the project
 <img width="381" height="146" alt="image" src="https://github.com/user-attachments/assets/87489206-e282-4fe0-9a3a-dad2f23eb04e" />
 <img width="250" height="64" alt="image" src="https://github.com/user-attachments/assets/236a99c6-a186-46b9-a25d-851333f04ae5" />
-<img width="253" height="70" alt="image" src="https://github.com/user-attachments/assets/6cea4fac-20e7-4702-af1e-dd6bb1f49500" />
 
 ## 6: import the project in Godot
 <img width="225" height="73" alt="image" src="https://github.com/user-attachments/assets/7bd092ec-23d2-4f41-a767-0b5012c6e9d4" />
