@@ -9,7 +9,7 @@ sign up to GitHub [here](https://github.com/signup) - this is the service we use
 ## 2: download GitHub Desktop
 download GitHub Desktop [here](https://desktop.github.com/download) and install it - this is the tool we use to sync game files from GitHub
 ## 3: put your GitHub username/email address in the thread
-send either your GitHub username or email address the thread [here](https://discord.com/channels/1359297145911378000/1371272370697801808) and someone can invite you and give you permission to download the game files
+send either your GitHub username or email address in the thread [here](https://discord.com/channels/1359297145911378000/1371272370697801808) and someone can invite you and give you permission to download the game files
 
 <img width="295" height="133" alt="image" src="https://github.com/user-attachments/assets/d5b13255-be06-43d5-895a-e641253aeba3" />
 
