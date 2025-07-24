@@ -14,7 +14,7 @@ send either your GitHub username or email address in the thread [here](https://d
 <img width="295" height="133" alt="image" src="https://github.com/user-attachments/assets/d5b13255-be06-43d5-895a-e641253aeba3" />
 
 ## 4: download Godot
-download Godot from [here](https://godotengine.org/download) and install it
+download Godot from [here](https://godotengine.org/download) and install it - this is the engine we're building the game in
 ## 5: clone the project
 in Git, a 'repository' is basically just a collection of files that different users can update
 
