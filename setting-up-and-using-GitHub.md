@@ -1,6 +1,6 @@
 **WORK IN PROGRESS**
 ***
-this is a step-by-step of how to get the Godot project on your computer and get updates as the game is developed using GitHub
+this is a step-by-step guide on how to download the Godot project for the game and get updates as its developed using GitHub
 
 if you have any questions about anything or think parts of this could be explained clearer, ask in the programming chat and we can help 🤓
 # setup
