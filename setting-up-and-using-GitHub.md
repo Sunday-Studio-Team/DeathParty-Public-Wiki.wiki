@@ -15,12 +15,11 @@ send either your GitHub username or email address in the thread [here](https://d
 
 ## 4: download Godot
 download Godot from [here](https://godotengine.org/download) and install it - this is the engine we're building the game in
+***
+**you need permissions on GitHub to do the next steps so wait until you're invited first - we're doing this manually so srry if it takes a day or 2 😿**
+***
 ## 5: clone the project
-in Git, a 'repository' is basically just a collection of files that different users can update
-
-we can 'clone' a repository to download the files to our computer and get updates as changes are made by other ppl
-
-to do this, go to **file -> clone repository**
+go to **file -> clone repository** (a 'repository' is a collection of files like our game project, and 'cloning' basically just means downloading a copy 🤓)
 
 <img width="381" height="146" alt="image" src="https://github.com/user-attachments/assets/87489206-e282-4fe0-9a3a-dad2f23eb04e" />
 
