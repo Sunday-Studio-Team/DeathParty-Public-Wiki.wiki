@@ -28,7 +28,11 @@ then find DeathParty in the list (you can search if it isnt showing up)
 
 <img width="250" height="64" alt="image" src="https://github.com/user-attachments/assets/236a99c6-a186-46b9-a25d-851333f04ae5" />
 
-@ the bottom of the window, choose where you want to save the files, then click **clone**
+@ the bottom of the window, choose where you want to save the files
+
+<img width="480" height="68" alt="image" src="https://github.com/user-attachments/assets/1d1c964d-da0e-4a76-a6af-b6c8b121e3fe" />
+
+ then click **clone**
 
 ## 6: import the project into Godot
 open Godot and click Import
@@ -49,3 +53,6 @@ if there's a tickbox that says 'Edit now', tick that and click Import
 now the project should load :D and it'll be in your project list when you open Godot in the future 
 
 # using GitHub
+with GitHub, we basically store all the previous versions of all our files, so the most important thing to know is it's almost impossible to mess anything up !
+
+don't be afraid to touch anything because we always have a backup in case something gets lost or broken :)
