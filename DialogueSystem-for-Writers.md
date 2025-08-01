@@ -2,6 +2,7 @@
 1. [Characters](#characters)
 2. [Custom Commands in Ink](#custom-commands)
 3. [Variables and Conditionals](#variables-conditionals)
+4. [More Examples](#more-examples)
 
 Hi writers! You will be using Ink and exporting your files as `.json`. Here is a guide to all the commands and ways to control the game flow!
 
@@ -60,3 +61,17 @@ If you want to check that the player has the Key before moving on:
 ![image](https://github.com/user-attachments/assets/774b7b19-10d8-414b-9b2c-208e6566daaa)
 
 The above Ink commands each set a `_flag` variable that you can check for a true/false result after you run them!
+
+<a id="more-examples"></a>
+## More Examples
+
+### /has_item
+
+<img width="553" height="105" alt="image" src="https://github.com/user-attachments/assets/d87ae53c-d75c-4493-bca7-79b3efc14246" />
+
+<img width="651" height="82" alt="image" src="https://github.com/user-attachments/assets/89e7335c-c04c-4004-9ec1-3440ad32efe2" />
+
+### /load_chat, /load_phone_chat, /give_item, /has_item, /die_roll, /give_task
+
+<img width="749" height="230" alt="image" src="https://github.com/user-attachments/assets/b3e1057a-cf3e-4a61-9b00-a5920d935387" />
+
