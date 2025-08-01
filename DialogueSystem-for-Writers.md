@@ -69,7 +69,11 @@ The above Ink commands each set a `_flag` variable that you can check for a true
 
 <img width="553" height="105" alt="image" src="https://github.com/user-attachments/assets/d87ae53c-d75c-4493-bca7-79b3efc14246" />
 
+### /has_item (saving results separately)
+
 <img width="651" height="82" alt="image" src="https://github.com/user-attachments/assets/89e7335c-c04c-4004-9ec1-3440ad32efe2" />
+
+**You can now use /has_item [item name] [variable name] to automatically save the result in a separate declared variable.
 
 ### /load_chat, /load_phone_chat, /give_item, /has_item, /die_roll, /give_task
 
