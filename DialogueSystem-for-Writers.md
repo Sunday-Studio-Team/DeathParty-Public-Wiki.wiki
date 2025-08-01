@@ -27,7 +27,7 @@ Also, if an input requires **multiple words**, wrap it in **double quotes (")**.
 | /remove_item <item name> | Removes 1x item from the player (sets `remove_item_flag` to `false` if the player did not have enough items, and `true` if they did)
 | /has_item <item name> | Checks that the player has at least 1x item. Sets `has_item_flag` to `false` if not, and `true` if so.
 | /has_item <item name> <variable name> | Same thing as /has_item <item name>, but automatically stores the result in your custom variable.
-| /give_task <task name> | Assigns task called <taskname>. The task will have been pre-registered with all its properties ingame.
+| /give_task <task name> | Assigns task called <task name>. The task will have been pre-registered with all its properties ingame.
 | /complete_task <task name> | Marks task called <task name> complete.
 | /load_chat <character name> <json file name> | Add your dialogue's json file to the character's queue. When the player clicks on the character, the first chat in the character's queue will play. Use this to add dialogues that only occur after a certain point in the game.
 | /load_phone_chat <phone conversation name> <json file name> | Same as above, but for text message conversations. The phone conversation name might be the character's name ("Jack"), or a group chat name (such as "Caleb, Nora, You".)
