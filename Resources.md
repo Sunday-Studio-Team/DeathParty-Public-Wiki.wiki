@@ -131,3 +131,9 @@ This resource stores a huge amount of styles data for a custom DialogueBox, whic
 | clear_box_after_each_dialogue | `bool` | Clear box after each line spoken, or show chat history
 | text_animation | `String` | Currently only `typewriter` and `none` are supported
 | image_key | `String` | Which character image to use (e.g. "full" to use `image_full`, or "torso" for `image_torso`)
+
+### Functions
+
+No functions.
+
+## ChatResource
