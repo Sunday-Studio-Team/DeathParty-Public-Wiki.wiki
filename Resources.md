@@ -144,6 +144,8 @@ This resource stores information about a phone chat that appears in the messages
 
 Script: `Chat.gd`
 
+### Properties
+
 | Property | Type | Description
 | --- | --- | ---
 | name | `String` | Chat name (can be an individual person OR a group chat)
@@ -152,4 +154,14 @@ Script: `Chat.gd`
 | past_chats | `Array[InkLineInfo]` | A history of past dialogues that gets loaded when entering the chat
 | display_message | `String` | The first line in a pending dialogue, which gets displayed in the contact list
 | chat_in_progress | `bool` | Whether the chat is currently in progress (because chats can be paused and returned to)
-| saved_ink_state | `Resource` | The Ink hierarchy the chat is currently paused at (so it can be reloaded)
+| saved_ink_state | `InkResource` | The Ink hierarchy the chat is currently paused at (so it can be reloaded)
+
+### Functions
+
+| Function | Parameters | Description
+| --- | --- | ---
+| load_chat | json : `JSON` | Load `JSON` file into `upcoming_chats`. Emits signal `unread`, meaning there are unseen dialogues for this character
+| start_chat | none | Start dialogue with the first chat in `upcoming_chats`
+| end_chat | none | Remove the first dialogue from the queue, making room for the next dialogue
+| pause_chat | current_conversation : `Array[InkLineInfo]` | Pause chat (saves current Ink hierarchy and messages)
+| update_chat_info | none | Sets the display chat to the first line of the first dialogue in the queue
