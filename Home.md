@@ -1,6 +1,6 @@
 # Sunday Studios Wiki (Public)
 
-The purpose of this wiki page is to provide parts of our wiki to people not on the programming team.
+Sunday Studios Death Party wiki
 
 ## Content
 - [DialogueSystem & Ink](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-&-Ink)
