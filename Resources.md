@@ -99,6 +99,35 @@ This resource stores a huge amount of styles data for a custom DialogueBox, whic
 
 ### Properties
 
+**Prefabs:**
+
 | Property | Type | Description
 | --- | --- | ---
 | dialogue_box | `PackedScene` | **Only if the dialogue box is spawned rather than pre-existing.** The `Control`-based scene that will be spawned when in dialogue
+| dialogue_line | `PackedScene` | `Control`-based scene that will contain the dialogue line (e.g. an individual text gray message)
+| choice_button | `PackedScene` | `Control`-based scene that will contain a choice
+| protagonist_dialogue_line | `PackedScene` | `Control`-based scene containing dialogue lines spoken by the player (e.g. blue text message when player send message, instead of gray)
+
+**Style:**
+
+| Property | Type | Description
+| --- | --- | ---
+| text_font | `FontFile` | Default font for dialogue and choice text
+| name_font | `FontFile` | Default font for names (if you have an individual text box for the speakers' names)
+| text_size | `int` | Default text font size
+| name_size | `int` | Default name font size
+| choice_size | `int` | Default choice font size
+| default_text_color | `String` | Default BBCode for text font color
+| default_name_color | `String` | Default BBCode for name font color
+| default_choice_color | `String` | Default BBCode for choice font color
+| line_separation | `int` | Separation between lines of wrapped text
+
+**Functionality:**
+
+| Property | Type | Description
+| --- | --- | ---
+| include_speaker_in_text | `bool` | If true, will insert "Character Name:" in front of any text, inside the same label (rather than having an individual label for character names)
+| prefix_choices_with_player_name | `bool` | Same as above, but for inserting "YOU:" in front of text spoken by the player
+| clear_box_after_each_dialogue | `bool` | Clear box after each line spoken, or show chat history
+| text_animation | `String` | Currently only `typewriter` and `none` are supported
+| image_key | `String` | Which character image to use (e.g. "full" to use `image_full`, or "torso" for `image_torso`)
