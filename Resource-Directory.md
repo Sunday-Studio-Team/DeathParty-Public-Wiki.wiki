@@ -174,6 +174,8 @@ We use two resources as data structures for Ink. `InkLineInfo` contains informat
 
 ## InkLineInfo
 
+Script: `ink_dialogue_line_info.gd`
+
 ### Properties
 
 | Property | Type | Description
@@ -182,6 +184,8 @@ We use two resources as data structures for Ink. `InkLineInfo` contains informat
 | text | `String` | The line being said
 
 ## InkChoiceInfo
+
+Script: `ink_dialogue_choice_info.gd`
 
 ### Properties
 
