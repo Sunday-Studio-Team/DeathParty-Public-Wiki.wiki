@@ -6,6 +6,7 @@ We use resources to store information for almost everything. Below are outlines 
 2. [TaskResource](#task-resource)
 3. [InventoryItemResource](#inventory-item-resource)
 4. [DialogueBoxResource](#dialogue-box-resource)
+5. [ChatResource](#chat-resource)
 
 <a id="character-resource"></a>
 ## CharacterResource
@@ -136,4 +137,19 @@ This resource stores a huge amount of styles data for a custom DialogueBox, whic
 
 No functions.
 
+<a id="chat-resource"></a>
 ## ChatResource
+
+This resource stores information about a phone chat that appears in the messages app. Functions a lot like a [CharacterResource](#character-resource).
+
+Script: `Chat.gd`
+
+| Property | Type | Description
+| --- | --- | ---
+| name | `String` | Chat name (can be an individual person OR a group chat)
+| image | `CompressedTexture2D` | Image that appears in contacts section (can be profile picture or group chat image)
+| upcoming_chats | `Array[JSON]` | Queue of dialogues (first one gets played first, new ones get added to the end)
+| past_chats | `Array[InkLineInfo]` | A history of past dialogues that gets loaded when entering the chat
+| display_message | `String` | The first line in a pending dialogue, which gets displayed in the contact list
+| chat_in_progress | `bool` | Whether the chat is currently in progress (because chats can be paused and returned to)
+| saved_ink_state | `Resource` | The Ink hierarchy the chat is currently paused at (so it can be reloaded)
