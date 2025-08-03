@@ -4,11 +4,16 @@ We use resources to store information for almost everything. Below are outlines 
 
 1. [CharacterResource](#character-resource)
 2. [TaskResource](#task-resource)
+3. [InventoryItemResource](#inventory-item-resource)
 
 <a id="character-resource"></a>
 ## CharacterResource
 
-Stores character info. Contains the following properties:
+Script: `character_properties_script.gd`
+
+Stores character info.
+
+### Properties
 
 | Property | Type | Description
 | --- | --- | ---
@@ -17,6 +22,8 @@ Stores character info. Contains the following properties:
 | image_torso | `CompressedTexture2D` | Character image from the waist up (used in dialogue box)
 | name_color | `String` | BBCode for the character's custom name color in dialogue (if none it will be assigned the dialogue box's default color)
 | text_color | `String` | BBCode for the character's custom text color in dialogue
+| default_chat | `JSON` | The default dialogue that plays on interacting, if no other dialogues are loaded
+| upcoming_chats | `Array[JSON]` | A queue of dialogue files that will play from oldest to newest when the player interacts with the character
 
 **Social media-related:**
 
@@ -28,10 +35,22 @@ Stores character info. Contains the following properties:
 | profile_join_date | `String` | The date, Month X, 20XX, on which the character joined the social media app
 | profile_friends | `int` | The number of friends the character has on the social media app
 
+### Functions
+
+| Function | Parameters | Description
+| --- | --- | ---
+| load_chat | json : `JSON` | Load `JSON` file into `upcoming_chats`. Emits signal `unread`, meaning there are unseen dialogues for this character
+| start_chat | none | Start dialogue with the first chat in `upcoming_chats`
+| end_chat | none | Remove the first dialogue from the queue, making room for the next dialogue
+
 <a id="task-resource"></a>
 ## TaskResource
 
+Script: `task_properties_script.gd`
+
 Stores task info, which appears in the Journal when that task is assigned. Tasks are currently assigned and marked complete through the [DialogueSystem Ink commands /give_task and /complete_task](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-for-Writers#custom-commands).
+
+### Properties
 
 | Property | Type | Description
 | --- | --- | ---
@@ -41,4 +60,18 @@ Stores task info, which appears in the Journal when that task is assigned. Tasks
 | finished | `bool` | Whether this task has been completed by the player
 | time_updated | `float` | The last time this task was updated (no command to "update" task yet)
 
-`TaskResources` don't only hold information. They also instantiate and control the nodes that appear in the Journal
+`TaskResources` don't only hold information. They also instantiate and control the nodes that appear in the Journal.
+
+### Functions
+
+| Function | Parameters | Description
+| --- | --- | ---
+| instantiate | none | Create a task node for this task in the Journal task list
+| update | none | Update `time_updated` to be the current time
+| complete | none | Sets `finished` to true
+
+<a id="inventory-item-resource"></a>
+## InventoryItemResource
+
+Stores inventory item info, which appears in the item viewer. Inventory items are currently given and removed through the [DialogueSystem Ink commands /give_item and /remove_item](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-for-Writers#custom-commands).
+
