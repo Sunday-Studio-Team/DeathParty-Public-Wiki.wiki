@@ -5,6 +5,7 @@ We use resources to store information for almost everything. Below are outlines 
 1. [CharacterResource](#character-resource)
 2. [TaskResource](#task-resource)
 3. [InventoryItemResource](#inventory-item-resource)
+4. [DialogueBoxResource](#dialogue-box-resource)
 
 <a id="character-resource"></a>
 ## CharacterResource
@@ -91,5 +92,13 @@ Stores inventory item info, which appears in the item viewer. Inventory items ar
 
 No functions.
 
-### DialogueBoxProperties
+<a id="dialogue-box-resource"></a>
+## DialogueBoxResource
 
+This resource stores a huge amount of styles data for a custom DialogueBox, which is applied through DialogueSystem.
+
+### Properties
+
+| Property | Type | Description
+| --- | --- | ---
+| dialogue_box | `PackedScene` | **Only if the dialogue box is spawned rather than pre-existing.** The `Control`-based scene that will be spawned when in dialogue
