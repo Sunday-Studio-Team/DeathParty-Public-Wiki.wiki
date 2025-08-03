@@ -7,6 +7,7 @@ We use resources to store information for almost everything. Below are outlines 
 3. [InventoryItemResource](#inventory-item-resource)
 4. [DialogueBoxResource](#dialogue-box-resource)
 5. [ChatResource](#chat-resource)
+6. [Ink Resources](#ink-resources)
 
 <a id="character-resource"></a>
 # CharacterResource
@@ -165,3 +166,26 @@ Script: `Chat.gd`
 | end_chat | none | Remove the first dialogue from the queue, making room for the next dialogue
 | pause_chat | current_conversation : `Array[InkLineInfo]` | Pause chat (saves current Ink hierarchy and messages)
 | update_chat_info | none | Sets the display chat to the first line of the first dialogue in the queue
+
+<a id="ink-resources"></a>
+# Ink Resources
+
+We use two resources as data structures for Ink. `InkLineInfo` contains information about text lines, and `InkChoiceInfo` contains information about dialogue choices.
+
+## InkLineInfo
+
+### Properties
+
+| Property | Type | Description
+| --- | --- | ---
+| speaker | `String` | Name of character saying the line
+| text | `String` | The line being said
+
+## InkChoiceInfo
+
+### Properties
+
+| Property | Type | Description
+| --- | --- | ---
+| text | `String` | The choice's text
+| jump | `String` | The Ink hierarchy redirect for that choice
