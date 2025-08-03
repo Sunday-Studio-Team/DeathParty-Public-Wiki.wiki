@@ -26,7 +26,7 @@ Stores character info. Contains the following properties:
 
 ## TaskResource
 
-Stores task info, which appears in the Journal when that task is assigned. Tasks are currently assigned and marked complete through the DialogueSystem.
+Stores task info, which appears in the Journal when that task is assigned. Tasks are currently assigned and marked complete through the [DialogueSystem Ink commands](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-for-Writers#custom-commands).
 
 | Property | Type | Description
 | --- | --- | ---
