@@ -67,11 +67,29 @@ Stores task info, which appears in the Journal when that task is assigned. Tasks
 | Function | Parameters | Description
 | --- | --- | ---
 | instantiate | none | Create a task node for this task in the Journal task list
-| update | none | Update `time_updated` to be the current time
+| update | none | Updates `time_updated` to be the current time
 | complete | none | Sets `finished` to true
 
 <a id="inventory-item-resource"></a>
 ## InventoryItemResource
 
+Script: `inventory_properties_script.gd`
+
 Stores inventory item info, which appears in the item viewer. Inventory items are currently given and removed through the [DialogueSystem Ink commands /give_item and /remove_item](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-for-Writers#custom-commands).
+
+### Properties
+
+| Property | Type | Description
+| --- | --- | ---
+| name | `String` | Item name
+| description | `String` | Item description
+| model | `PackedScene` | 3D model of item (appears in inventory)
+| inventory_scale | `float` | What scale this item appears at in the inventory (can differ based on model sizes)
+| inventory_position | `Vector2` | The X and Y positions this item appears at in the inventory (because the items don't appear in a uniform grid.) This is offset from the position of `InventoryItemsContainer` in `bookflip_collisionbody.tscn`
+
+### Functions
+
+No functions.
+
+### DialogueBoxProperties
 
