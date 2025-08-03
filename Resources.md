@@ -9,13 +9,13 @@ We use resources to store information for almost everything. Below are outlines 
 5. [ChatResource](#chat-resource)
 
 <a id="character-resource"></a>
-## CharacterResource
+# CharacterResource
 
 Script: `character_properties_script.gd`
 
 Stores character info.
 
-### Properties
+## Properties
 
 | Property | Type | Description
 | --- | --- | ---
@@ -37,7 +37,7 @@ Stores character info.
 | profile_join_date | `String` | The date, Month X, 20XX, on which the character joined the social media app
 | profile_friends | `int` | The number of friends the character has on the social media app
 
-### Functions
+## Functions
 
 | Function | Parameters | Description
 | --- | --- | ---
@@ -46,13 +46,13 @@ Stores character info.
 | end_chat | none | Remove the first dialogue from the queue, making room for the next dialogue
 
 <a id="task-resource"></a>
-## TaskResource
+# TaskResource
 
 Script: `task_properties_script.gd`
 
 Stores task info, which appears in the Journal when that task is assigned. Tasks are currently assigned and marked complete through the [DialogueSystem Ink commands /give_task and /complete_task](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-for-Writers#custom-commands).
 
-### Properties
+## Properties
 
 | Property | Type | Description
 | --- | --- | ---
@@ -64,7 +64,7 @@ Stores task info, which appears in the Journal when that task is assigned. Tasks
 
 `TaskResources` don't only hold information. They also instantiate and control the nodes that appear in the Journal.
 
-### Functions
+## Functions
 
 | Function | Parameters | Description
 | --- | --- | ---
@@ -73,13 +73,13 @@ Stores task info, which appears in the Journal when that task is assigned. Tasks
 | complete | none | Sets `finished` to true
 
 <a id="inventory-item-resource"></a>
-## InventoryItemResource
+# InventoryItemResource
 
 Script: `inventory_properties_script.gd`
 
 Stores inventory item info, which appears in the item viewer. Inventory items are currently given and removed through the [DialogueSystem Ink commands /give_item and /remove_item](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-for-Writers#custom-commands).
 
-### Properties
+## Properties
 
 | Property | Type | Description
 | --- | --- | ---
@@ -89,16 +89,16 @@ Stores inventory item info, which appears in the item viewer. Inventory items ar
 | inventory_scale | `float` | What scale this item appears at in the inventory (can differ based on model sizes)
 | inventory_position | `Vector2` | The X and Y positions this item appears at in the inventory (because the items don't appear in a uniform grid.) This is offset from the position of `InventoryItemsContainer` in `bookflip_collisionbody.tscn`
 
-### Functions
+## Functions
 
 No functions.
 
 <a id="dialogue-box-resource"></a>
-## DialogueBoxResource
+# DialogueBoxResource
 
 This resource stores a huge amount of styles data for a custom DialogueBox, which is applied through DialogueSystem.
 
-### Properties
+## Properties
 
 **Prefabs:**
 
@@ -133,18 +133,18 @@ This resource stores a huge amount of styles data for a custom DialogueBox, whic
 | text_animation | `String` | Currently only `typewriter` and `none` are supported
 | image_key | `String` | Which character image to use (e.g. "full" to use `image_full`, or "torso" for `image_torso`)
 
-### Functions
+## Functions
 
 No functions.
 
 <a id="chat-resource"></a>
-## ChatResource
+# ChatResource
 
 This resource stores information about a phone chat that appears in the messages app. Functions a lot like a [CharacterResource](#character-resource).
 
 Script: `Chat.gd`
 
-### Properties
+## Properties
 
 | Property | Type | Description
 | --- | --- | ---
@@ -156,7 +156,7 @@ Script: `Chat.gd`
 | chat_in_progress | `bool` | Whether the chat is currently in progress (because chats can be paused and returned to)
 | saved_ink_state | `InkResource` | The Ink hierarchy the chat is currently paused at (so it can be reloaded)
 
-### Functions
+## Functions
 
 | Function | Parameters | Description
 | --- | --- | ---
