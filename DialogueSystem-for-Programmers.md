@@ -82,4 +82,12 @@ Most likely an `InteractionDetector` problem. If there is no `InteractionDetecto
 
 Hopefully you won't have to deal very often with bugs in the Ink parser. However, from time to time, things come up. The Ink JSON format has required me to do a lot of reverse-engineering to figure out what it's doing, so I'll put my main takeaways here, as well as a [link to the official (and annoyingly vague) docs](https://github.com/inkle/ink/blob/master/Documentation/ink_JSON_runtime_format.md).
 
+Ink is "container"-based. "Containers" are arrays, and each line in the JSON file has an address consisting of its parent containers + its index inside its parent container. Containers can be named or unnamed, meaning they can be part of a dictionary or nested inside another container.
+
+In this example, `root`, `root.0`, `root.0.2` and `root.0.2.b` are containers.
+
+<img width="509" height="528" alt="image" src="https://github.com/user-attachments/assets/884351ca-8606-4377-99b1-dcc677a16bda" />
+
+
+
 
