@@ -1,3 +1,5 @@
+<mark>**THIS DOCUMENTATION IS OUTDATED. Please refer to [DialogueSystem for Programmers](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-for-Programmers) instead.**</mark>
+
 # Table of Contents
 1. [Overview/Basic Dialogue Box Setup](#overview)
 2. [Custom Choice Buttons](#custom-choice)
