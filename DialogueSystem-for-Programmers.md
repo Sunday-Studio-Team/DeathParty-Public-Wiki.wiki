@@ -25,7 +25,7 @@ The way the it works, code calls `DialogueSystem.begin_dialogue(...)`, and Dialo
 | Property | Description
 | ---- | ---- 
 | text : `String` | The text of the choice (what the dialogue box typically displays.)
-| jump : `String` | The address in the `InkTree` this choice will jump to if selected using `DialogueSystem.make_choice(...)`. This is parsed into an `InkAddress` by the Ink Parser. **ONE EXCEPTION:** if `jump` is an empty string, `text` is actually meant to be the flavor text for the choice.
+| jump : `String` | The address in the `InkTree` this choice will jump to if selected using `DialogueSystem.make_choice(...)`. This is parsed into an `InkAddress` by the Ink Parser. **ONE EXCEPTION:** if `jump` is an empty string, `text` is actually meant to be the [flavor text for the choice](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-for-Writers#choice-flavor-text).
 | once_only : `bool` | Whether this choice disappears after you've already chosen it and the `InkTree` returns to the same address.
 | id : `String` | Used to check with the `SaveSystem` whether this choice has already been viewed.
 
