@@ -199,6 +199,7 @@ The basic component of an `InkTree`. Multiple classes inherit from `InkNode`, li
 
 <img width="303" height="74" alt="image" src="https://github.com/user-attachments/assets/0eef6713-8ff1-4094-a3e3-22370f797c0f" />
 <img width="177" height="97" alt="image" src="https://github.com/user-attachments/assets/5c89da45-646b-44bb-9d9b-fc04230f45b2" />
+<img width="357" height="76" alt="image" src="https://github.com/user-attachments/assets/be9cb87c-a29a-437c-bde1-f65f7e94367d" />
 
 | Property | Description
 | ---- | ---- 
