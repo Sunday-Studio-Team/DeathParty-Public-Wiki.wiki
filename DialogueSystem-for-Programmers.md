@@ -78,15 +78,17 @@ The second common mistake I've made is that I forget to change `DefaultResource.
 Most likely an `InteractionDetector` problem. If there is no `InteractionDetector` already attached to the `Interactable`, it will create one automatically at runtime, which ~~often~~sometimes has the wrong bounds. Attach a new `InteractionDetector` to your node and edit the bounds of the `CollisionShape3D` to your liking.
 
 <a id="ink-parser"></a>
-## Ink Parser Overview
+# Ink Parser Overview
 
 Hopefully you won't have to deal very often with bugs in the Ink parser. However, from time to time, things come up. The Ink JSON format has required me to do a lot of reverse-engineering to figure out what it's doing, so I'll put my main takeaways here, as well as a [link to the official (and annoyingly vague) docs](https://github.com/inkle/ink/blob/master/Documentation/ink_JSON_runtime_format.md).
+
+## Ink JSON Structure Overview
 
 ### Containers
 
 Ink is "container"-based. "Containers" are arrays, and each line in the JSON file has an address consisting of its parent containers + its index inside its parent container. Containers can be named or unnamed, meaning they can be part of a dictionary or nested inside another container.
 
-In this example, `root`, `root.0`, `root.0.2` and `root.0.2.b` are containers. However, the JSON omits `root`, and we are left with `0`, `0.2` and `0.2.b`.
+In this example, `root`, `root.0`, `root.0.2` and `root.0.2.b` are containers. However, the system omits `root`, and we are left with `0`, `0.2` and `0.2.b`.
 
 <img width="509" height="528" alt="image" src="https://github.com/user-attachments/assets/884351ca-8606-4377-99b1-dcc677a16bda" />
 
@@ -105,7 +107,7 @@ Two choices. The content in the `"*"` is address the choice redirects to. The `f
 
 ### Evaluation Mode and the Stack
 
-Sometimes, choices or blocks of text are conditional. In that case, the JSON directs us to conduct some stack operations to determine if the content is visible. `InkParser` stores the stack commands in a Dictionary and they are executed at runtime when the `ink_interpret.gd` reads the `InkTree`.
+Sometimes, choices or blocks of text are conditional. In that case, the JSON directs us to conduct some stack operations to determine if the content is visible. `InkParser` stores the stack commands in a Dictionary and they are executed at runtime when the Ink singleton reads the `InkTree`.
 
 This choice will only redirect to container `b` if `points >= 10`.
 
@@ -126,6 +128,75 @@ Displays text "You're making progress." if `points` >= 5 && `points` < 10.
 
 <img width="317" height="637" alt="image" src="https://github.com/user-attachments/assets/d06659e1-4b65-4618-9854-c87fc7cc997f" />
 
+## Ink Parser Data Structures
+
+My old system read from the JSON at runtime without bothering to parse it into a new format. That lead to messy and unintelligible code. Now, my code parses JSON files into an `InkTree` containing `InkNode`s. At runtime, the Ink singleton parses JSON files, caches the last 4 used, and reads from them using `Ink.from_JSON`. Programmers access this indirectly using `DialogueSystem.begin_dialogue`. The following is an overview of the data structures found in an `InkTree`.
+
+### InkAddress
+
+Tracks the algorithm's location in the `InkTree`. Useful for starting dialogue from a certain place (such as when pausing/resuming text messaging), and for jumps/redirects.
+
+| Property | Description
+| ---- | ---- 
+| tree : `InkTree` | The parent `InkTree`.
+| container : `InkContainer` | The parent `InkContainer`.
+| index : `int` | The index within the parent `InkContainer` the system is pointing at.
+
+### InkNode
+
+The basic component of an `InkTree`. Multiple classes inherit from `InkNode`, listed below.
+
+| Property | Description
+| ---- | ---- 
+| parent_container : `InkContainer` | The parent `InkContainer`. If `null` that means its at the root of the JSON file.
+| path : `String` | The path of the container (e.g. `0.2.b`)
+| evaluation_stack_items : `Array` | An array of stack commands to be evaluated at runtime, which determine whether this `InkNode` is visible or applicable. Default is empty array.
+
+| Command | Functionality
+| ---- | ---- 
+| InkNode.is_visible() -> `bool` | Conducts stack operations using `evaluation_stack_items` and returns a `bool` representing whether this InkNode is visible.
+
+#### InkContainer
+
+<img width="504" height="268" alt="image" src="https://github.com/user-attachments/assets/50bf8a5e-d74f-47e9-8b60-ef0640ab89da" />
+<img width="265" height="140" alt="image" src="https://github.com/user-attachments/assets/3ad592d5-7795-4e40-9312-1fdcd5e24fa6" />
+<img width="359" height="184" alt="image" src="https://github.com/user-attachments/assets/19d4eeb7-f0d7-4521-930a-f5824831c72f" />
 
 
+| Property | Description
+| ---- | ---- 
+| name : `String` | The name of this container. Either a string (e.g. `b` or `basement_cult_convo1`) or a path (`0.2.6`)
+| dialogue_lines : `Array[InkNode]` | **NAME IS MISLEADING!!** The dialogue lines, **nested containers, AND redirects** for this container.
+| dialogue_choices : `Array[InkChoiceInfo]` | The choices that are displayed after the dialogue in this container is finished.
+| redirects: `Dictionary[String, InkContainer]` | A dictionary of nested containers (usually found at the very end of the container inside the `JSON`)
+| visits : `int` | Tracks the number of visits to this container.
+
+#### InkChoiceInfo
+
+<img width="209" height="210" alt="image" src="https://github.com/user-attachments/assets/c22a7f18-3233-4267-b674-0f11a4f4f65a" />
+
+| Property | Description
+| ---- | ---- 
+| text : `String` | The text of the choice (what the dialogue box typically displays.)
+| jump : `String` | The address in the `InkTree` this choice will jump to if selected using `DialogueSystem.make_choice(...)`. This is parsed into an `InkAddress` by the Ink Parser. **ONE EXCEPTION:** if `jump` is an empty string, `text` is actually meant to be the flavor text for the choice.
+| once_only : `bool` | Whether this choice disappears after you've already chosen it and the `InkTree` returns to the same address.
+| id : `String` | Used to check with the `SaveSystem` whether this choice has already been viewed.
+
+#### InkLineInfo
+
+<img width="498" height="112" alt="image" src="https://github.com/user-attachments/assets/b21dae0a-a58d-4bc9-8ccf-9a7eea5cfda2" />
+
+| Property | Description
+| ---- | ---- 
+| speaker : `String` | Name of speaker. Dialogue boxes use this to look up the `CharacterResource` using SaveSystem.get_character(...) in order to access that character's image.
+| text : `String` | The text to be displayed.
+
+#### InkRedirect
+
+<img width="303" height="74" alt="image" src="https://github.com/user-attachments/assets/0eef6713-8ff1-4094-a3e3-22370f797c0f" />
+<img width="177" height="97" alt="image" src="https://github.com/user-attachments/assets/5c89da45-646b-44bb-9d9b-fc04230f45b2" />
+
+| Property | Description
+| ---- | ---- 
+| redirect : `String` | The path this redirect jumps to.
 
