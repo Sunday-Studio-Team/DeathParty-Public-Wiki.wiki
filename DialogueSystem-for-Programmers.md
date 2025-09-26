@@ -36,7 +36,7 @@ The way the it works, code calls `DialogueSystem.begin_dialogue(...)`, and Dialo
 <a id="adding-dialogue"></a>
 ## Adding Dialogue to Characters and Objects
 
-We add dialogue to things in the game using a `TalkingObjectResource`. The `Character` class inherits from `TalkingObjectResource`, and the `Interactable` class keeps a reference to a `TalkingObjectResource`.
+We add dialogue to things in the game using a `TalkingObjectResource`. The `CharacterResource` class inherits from `TalkingObjectResource`. The `Interactable` class keeps a reference to a `TalkingObjectResource`, and the `NPC` class keeps a reference to a `CharacterResource`.
 
 ### TalkingObjectResource
 Set these properties in the inspector. Be very careful about creating a `JSONArray`: you have to save both the new element inside the array AND the key-value pair in the Dictionary. Otherwise, you will be confused as to why the data keeps deleting itself. Sorry, Godot doesn't allow nested types naturally.
