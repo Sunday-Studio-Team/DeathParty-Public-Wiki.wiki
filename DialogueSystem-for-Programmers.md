@@ -3,6 +3,8 @@
 2. [Adding Dialogue To Characters/Objects](#adding-dialogue)
 3. [Common Errors/Issues](#common-issues)
 4. [Ink Parser Overview](#ink-parser)
+    1. [Ink JSON Structure](#ink-json-struct)
+    2. [Ink Parser Data Structures](#ink-parser-struct)
 
 **NOTE:** DialogueSystem has been revamped. I have narrowed down its functionality to reduce confusion. You no longer have to set the dialogue box. There are only 2 dialogue boxes to choose from: main and phone.
 
@@ -82,7 +84,8 @@ Most likely an `InteractionDetector` problem. If there is no `InteractionDetecto
 
 Hopefully you won't have to deal very often with bugs in the Ink parser. However, from time to time, things come up. The Ink JSON format has required me to do a lot of reverse-engineering to figure out what it's doing, so I'll put my main takeaways here, as well as a [link to the official (and annoyingly vague) docs](https://github.com/inkle/ink/blob/master/Documentation/ink_JSON_runtime_format.md).
 
-## Ink JSON Structure Overview
+<a id="ink-json-struct"></a>
+## Ink JSON Structure
 
 ### Containers
 
@@ -128,6 +131,7 @@ Displays text "You're making progress." if `points` >= 5 && `points` < 10.
 
 <img width="317" height="637" alt="image" src="https://github.com/user-attachments/assets/d06659e1-4b65-4618-9854-c87fc7cc997f" />
 
+<a id="ink-parser-struct"></a>
 ## Ink Parser Data Structures
 
 My old system read from the JSON at runtime without bothering to parse it into a new format. That lead to messy and unintelligible code. Now, my code parses JSON files into an `InkTree` containing `InkNode`s. At runtime, the Ink singleton parses JSON files, caches the last 4 used, and reads from them using `Ink.from_JSON`. Programmers access this indirectly using `DialogueSystem.begin_dialogue`. The following is an overview of the data structures found in an `InkTree`.
