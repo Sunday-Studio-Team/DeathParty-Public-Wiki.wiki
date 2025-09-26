@@ -110,6 +110,7 @@ Sometimes, choices or blocks of text are conditional. In that case, the JSON dir
 This choice will only redirect to container `b` if `points >= 10`.
 
 <img width="182" height="343" alt="image" src="https://github.com/user-attachments/assets/cbc8cf78-c4a4-41b7-b402-1736964a67d6" />
+<img width="180" height="138" alt="image" src="https://github.com/user-attachments/assets/5b40e605-03df-4444-8589-e7fb7d743191" />
 
 `VAR?` = push variable onto stack
 
@@ -117,8 +118,10 @@ This choice will only redirect to container `b` if `points >= 10`.
 
 `^` (in addresses) = parent container
 
-`c:` = means that choice is conditional and value popped off the stack must equal what `c:` is assigned to.
+`c:` = means that choice or text is conditional and value popped off the stack must equal what `c:` is assigned to.
 
+Displays text "You're making progress." if `points` >= 5 && `points` < 10.
+<img width="317" height="637" alt="image" src="https://github.com/user-attachments/assets/d06659e1-4b65-4618-9854-c87fc7cc997f" />
 
 
 
