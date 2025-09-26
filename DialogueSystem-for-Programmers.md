@@ -170,9 +170,9 @@ The basic component of an `InkTree`. Multiple classes inherit from `InkNode`, li
 | Property | Description
 | ---- | ---- 
 | name : `String` | The name of this container. Either a string (e.g. `b` or `basement_cult_convo1`) or a path (`0.2.6`)
-| dialogue_lines : `Array[InkNode]` | **NAME IS MISLEADING!!** The dialogue lines, **nested containers, AND redirects** for this container.
+| dialogue_lines : `Array[InkNode]` | **NAME IS MISLEADING!!** The dialogue lines, **nested `InkContainer`s, AND `InkRedirect`s** for this container.
 | dialogue_choices : `Array[InkChoiceInfo]` | The choices that are displayed after the dialogue in this container is finished.
-| redirects: `Dictionary[String, InkContainer]` | A dictionary of nested containers (usually found at the very end of the container inside the `JSON`)
+| redirects: `Dictionary[String, InkContainer]` | A dictionary of nested `InkContainer`s found at the very end of the current container, which are accessed by `InkRedirect`s.
 | visits : `int` | Tracks the number of visits to this container.
 
 #### InkChoiceInfo
