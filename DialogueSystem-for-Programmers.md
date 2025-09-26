@@ -123,7 +123,7 @@ This choice will only redirect to container `b` if `points >= 10`.
 
 `^` (in addresses) = parent container
 
-`c:` = means that choice or text is conditional and value popped off the stack must equal what `c:` is assigned to.
+`c:` = means that the node is conditional and the value popped off the stack must equal what `c:` is assigned to for it to be displayed.
 
 ### Examples
 
