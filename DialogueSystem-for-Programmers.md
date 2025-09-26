@@ -1,7 +1,8 @@
 # Table of Contents
 1. [Useful Commands](#useful-commands)
 2. [Adding Dialogue To Characters/Objects](#adding-dialogue)
-3. [Ink Parser Overview](#ink-parser)
+3. [Common Errors/Issues](#common-issues)
+4. [Ink Parser Overview](#ink-parser)
 
 **NOTE:** DialogueSystem has been revamped. I have narrowed down its functionality to reduce confusion. You no longer have to set the dialogue box. There are only 2 dialogue boxes to choose from: main and phone.
 
@@ -38,7 +39,10 @@ The way the it works, code calls `DialogueSystem.begin_dialogue(...)`, and Dialo
 We add dialogue to things in the game using a `TalkingObjectResource`. The `Character` class inherits from `TalkingObjectResource`, and the `Interactable` class keeps a reference to a `TalkingObjectResource`.
 
 ### TalkingObjectResource
-Set these properties in the inspector. Be very careful about creating a `JSONArray`: you have to save both the new element inside the array AND the key-value pair in the Dictionary. Otherwise, you will be confused as to why the data keeps deleting itself. Sorry, Godot doesn't allow nested types.
+Set these properties in the inspector. Be very careful about creating a `JSONArray`: you have to save both the new element inside the array AND the key-value pair in the Dictionary. Otherwise, you will be confused as to why the data keeps deleting itself. Sorry, Godot doesn't allow nested types naturally.
+
+Make sure that the object you are adding dialogue to has the `Interactable` script attached, and drag and drop its associated `.tres` file into its `TalkingObjectResource` variable. `TalkingObjectResource`s and `CharacterResource`s should be located at `res://Singletons/SaveSystem/DefaultResources/`. It is important to keep them in this directory because SaveSystem copies these files
+
 | Property | Description
 | ---- | ---- 
 | default_chats : `Dictionary[Globals.SCENES, JSON]` | A dictionary of default chats. You can set a default chat to play `Everywhere` or only in a specific room. If an object has a default chat for both `Everywhere` and the currently loaded room, the current room's default chat will take precedence.
@@ -49,4 +53,33 @@ Use these commands to interact with a `TalkingObjectResource`.
 | ---- | ---- 
 | TalkingObjectResource.start_chat() -> `void` | Plays the next dialogue available for this talking object (queue or default.)
 | TalkingObjectResource.has_chats() -> `bool` | Returns `true` if there are any chats available for this character. This command is used to determine whether to show the character popup when the player gets close.
+
+<a id="common-issues"></a>
+## Common Issues
+
+### 1. `"ERROR: no such item/task/character/etc..."`
+
+This means we are missing a resource file for this item, or the name of the item is misspelled. Navigate to `res://Singletons/SaveSystem/DefaultResources/` and look for your item `.tres` file, or create a new one. Make sure the name is spelled correctly, accounting for any spaces/capitalization/numbers. The `name` property is alllll the way at the bottom:
+
+<img width="250" height="333" alt="image" src="https://github.com/user-attachments/assets/a7895996-df9b-4406-8ae0-f9cf307bd30f" />
+
+### 2. I've set my `TalkingObjectResource` correctly but there is no dialogue even when the player is detected to be in range
+
+There are two issues this usually stems from: first, a quirk of the SaveSystem. You are assigning the default `TalkingObjectResource`, but the one being used ingame is the one copied into or loaded from the save file. To get the active `TalkingObjectResource`, do something like this:
+
+<img width="865" height="98" alt="image" src="https://github.com/user-attachments/assets/34d3d31b-6b7b-4880-aec1-55bd87dcda00" />
+<img width="711" height="121" alt="image" src="https://github.com/user-attachments/assets/1a949e09-fbca-4f61-94b9-da53e83b7379" />
+
+
+The second common mistake I've made is that I forget to change `DefaultResource.name` to something else once I duplicate it. Each name must be unique or you will accidentally get the wrong file for your character or object.
+
+### 2. The player is not detected to be in range
+
+Most likely an `InteractionDetector` problem. If there is no `InteractionDetector` already attached to the `Interactable`, it will create one automatically at runtime, which ~~often~~sometimes has the wrong bounds. Attach a new `InteractionDetector` to your node and edit the bounds of the `CollisionShape3D` to your liking.
+
+<a id="ink-parser"></a>
+## Ink Parser Overview
+
+Hopefully you won't have to deal very often with bugs in the Ink parser. However, from time to time, things come up. The Ink JSON format has required me to do a lot of reverse-engineering to figure out what it's doing, so I'll put my main takeaways here, as well as a link to the official (and annoyingly vague) docs.
+
 
