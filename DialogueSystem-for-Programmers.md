@@ -82,11 +82,41 @@ Most likely an `InteractionDetector` problem. If there is no `InteractionDetecto
 
 Hopefully you won't have to deal very often with bugs in the Ink parser. However, from time to time, things come up. The Ink JSON format has required me to do a lot of reverse-engineering to figure out what it's doing, so I'll put my main takeaways here, as well as a [link to the official (and annoyingly vague) docs](https://github.com/inkle/ink/blob/master/Documentation/ink_JSON_runtime_format.md).
 
+### Containers
+
 Ink is "container"-based. "Containers" are arrays, and each line in the JSON file has an address consisting of its parent containers + its index inside its parent container. Containers can be named or unnamed, meaning they can be part of a dictionary or nested inside another container.
 
-In this example, `root`, `root.0`, `root.0.2` and `root.0.2.b` are containers.
+In this example, `root`, `root.0`, `root.0.2` and `root.0.2.b` are containers. However, the JSON omits `root`, and we are left with `0`, `0.2` and `0.2.b`.
 
 <img width="509" height="528" alt="image" src="https://github.com/user-attachments/assets/884351ca-8606-4377-99b1-dcc677a16bda" />
+
+### Text & Choices
+
+Text for dialogue lines is prefixed with "^". Text for choices is inside "ev" "str" "/str" "/ev" tags, meaning it is in "string evaluation mode." More on evaluation more later.
+
+String (prefixed with speaker name):
+
+<img width="496" height="29" alt="image" src="https://github.com/user-attachments/assets/797b4850-7829-4e1c-ab22-ba619791b8ae" />
+
+
+Two choices. The content in the `"*"` is address the choice redirects to. The `flg` determines certain things about the choice, such as if it's conditional (1st bit is set), or only viewable once (5th bit is set).
+
+<img width="238" height="413" alt="image" src="https://github.com/user-attachments/assets/e8911936-f33f-402a-a640-e7eddfc91f61" />
+
+### Evaluation Mode and the Stack
+
+Sometimes, choices or blocks of text are conditional. In that case, the JSON directs us to conduct some stack operations to determine if the content is visible. `InkParser` stores the stack commands in a Dictionary and they are executed at runtime when the `ink_interpret.gd` reads the `InkTree`.
+
+This choice will only redirect to container `b` if `points >= 10`.
+
+<img width="182" height="343" alt="image" src="https://github.com/user-attachments/assets/cbc8cf78-c4a4-41b7-b402-1736964a67d6" />
+
+`VAR?` = push variable onto stack
+
+`VAR=` = pop value off stack and store into variable
+
+`^` (in addresses) = parent container
+
 
 
 
