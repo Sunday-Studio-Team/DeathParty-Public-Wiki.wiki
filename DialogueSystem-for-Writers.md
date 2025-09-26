@@ -1,13 +1,14 @@
 # Table of Contents
-1. [Characters](#characters)
+1. [Text Formatting](#formatting)
 2. [Custom Commands in Ink](#custom-commands)
 3. [Variables and Conditionals](#variables-conditionals)
 4. [More Examples](#more-examples)
 
 Hi writers! You will be using Ink and exporting your files as `.json`. Here is a guide to all the commands and ways to control the game flow!
 
-<a id="characters"></a>
-## Characters
+<a id="formatting"></a>
+## Text Formatting
+### Characters
 
 Use `[<name (case-sensitive)>] <text>` to designate a speaker.
 
@@ -15,14 +16,14 @@ Use `[<name (case-sensitive)>] <text>` to designate a speaker.
 
 These will automatically link to ingame files that store the character's properties (such as their text color or their images.) Make sure the name is correct!
 
-## Choice Flavor Text
+### Choice Flavor Text
 
 To designate flavor text for choices, prefix your line with `[ChoiceInfo]`
 
 <img width="294" height="80" alt="image" src="https://github.com/user-attachments/assets/e48306a5-2ec1-46b8-80a1-d34172815fe1" />
 <img width="518" height="228" alt="image" src="https://github.com/user-attachments/assets/f7b402e2-4722-4a2b-bca7-810f097f7fdf" />
 
-## Dialogue for Background NPCs
+### Dialogue for Background NPCs
 
 To write generic dialogue to be attached to any character, prefix your line with `[BackgroundNPC]`. This automatically will use the image/name from the NPC this dialogue is attached to.
 
