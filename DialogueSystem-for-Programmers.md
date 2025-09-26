@@ -120,7 +120,10 @@ This choice will only redirect to container `b` if `points >= 10`.
 
 `c:` = means that choice or text is conditional and value popped off the stack must equal what `c:` is assigned to.
 
+### Examples
+
 Displays text "You're making progress." if `points` >= 5 && `points` < 10.
+
 <img width="317" height="637" alt="image" src="https://github.com/user-attachments/assets/d06659e1-4b65-4618-9854-c87fc7cc997f" />
 
 
