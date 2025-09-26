@@ -61,7 +61,7 @@ Use these commands to interact with a `TalkingObjectResource`.
 
 ### 1. `"ERROR: no such item/task/character/etc..."`
 
-This means we are missing a resource file for this item, or the name of the item is misspelled. Navigate to `res://Singletons/SaveSystem/DefaultResources/` and look for your item `.tres` file, or create a new one. Make sure the name is spelled correctly, accounting for any spaces/capitalization/numbers. The `name` property is alllll the way at the bottom:
+This means we are missing a resource file for this item, or the name of the item is misspelled. Navigate to `res://Singletons/SaveSystem/DefaultResources/` and look for your item's `.tres` file, or create a new one. Make sure the name is spelled correctly, accounting for any spaces/capitalization/numbers. The `name` property is alllll the way at the bottom:
 
 <img width="250" height="333" alt="image" src="https://github.com/user-attachments/assets/a7895996-df9b-4406-8ae0-f9cf307bd30f" />
 
