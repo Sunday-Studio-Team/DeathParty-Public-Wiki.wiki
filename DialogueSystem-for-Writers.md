@@ -15,6 +15,20 @@ Use `[<name (case-sensitive)>] <text>` to designate a speaker.
 
 These will automatically link to ingame files that store the character's properties (such as their text color or their images.) Make sure the name is correct!
 
+## Choice Flavor Text
+
+To designate flavor text for choices, prefix your line with `[ChoiceInfo]`
+
+<img width="294" height="80" alt="image" src="https://github.com/user-attachments/assets/e48306a5-2ec1-46b8-80a1-d34172815fe1" />
+<img width="518" height="228" alt="image" src="https://github.com/user-attachments/assets/f7b402e2-4722-4a2b-bca7-810f097f7fdf" />
+
+## Dialogue for Background NPCs
+
+To write generic dialogue to be attached to any character, prefix your line with `[BackgroundNPC]`. This automatically will use the image/name from the NPC this dialogue is attached to.
+
+<img width="468" height="274" alt="image" src="https://github.com/user-attachments/assets/9ecd0103-db5d-404e-bd36-6f9e7e87e33d" />
+<img width="606" height="280" alt="image" src="https://github.com/user-attachments/assets/a16f3de7-f379-474d-be56-90052d34b17e" />
+
 <a id="custom-commands"></a>
 ## Custom Commands in Ink
 
@@ -33,6 +47,11 @@ Also, if an input requires **multiple words**, wrap it in **double quotes (")**.
 | /load_chat [character name] [json file name] | Add your dialogue's json file to the character's queue. When the player clicks on the character, the first chat in the character's queue will play. Use this to add dialogues that only occur after a certain point in the game.
 | /load_phone_chat [phone conversation name] [json file name] | Same as above, but for text message conversations. The phone conversation name might be the character's name ("Jack"), or a group chat name (such as "Caleb, Nora, You".)
 | /die_roll [stat name] [difficulty (easy, medium, hard)] | Rolls a 20-sided die, adds the player's stat and sets `die_roll_flag` to `true` or `false` depending on if the player passed the roll. Currently, difficulty "hard" requires a 17, "medium" a 13, and "easy" a 10.
+| /change_location [character name] [room name (case-sensitive)] | Changes the room the character is in. Can also be set to `Everywhere` and `Nowhere`.
+| /fade_screen [`true`/`false`] | Fades black screen in (`true`) or out (`false`). Useful for showing time has passed.
+| /toggle_ui [`true`/`false`] | Toggles UI on (`true`) or off (`false`). Useful for cutscenes or animations.
+| /wait [`x`] | Pauses system for `x` amount of seconds (can be a decimal). For example, fade screen in, wait 3 seconds, fade screen out.
+| /play_animation [character name] [animation name] | Plays an animation on the character. **NOT YET TESTED.**
 
 <a id="variables-conditionals"></a>
 ## Variables and Conditionals
