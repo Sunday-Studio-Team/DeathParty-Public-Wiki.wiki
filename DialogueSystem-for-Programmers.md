@@ -75,7 +75,7 @@ There are two issues this usually stems from: first, a quirk of the SaveSystem. 
 
 The second common mistake I've made is that I forget to change `DefaultResource.name` to something else once I duplicate it. Each name must be unique or you will accidentally get the wrong file for your character or object.
 
-### 2. The player is not detected to be in range
+### 3. The player is not detected to be in range
 
 Most likely an `InteractionDetector` problem. If there is no `InteractionDetector` already attached to the `Interactable`, it will create one automatically at runtime, which ~~often~~sometimes has the wrong bounds. Attach a new `InteractionDetector` to your node and edit the bounds of the `CollisionShape3D` to your liking.
 
