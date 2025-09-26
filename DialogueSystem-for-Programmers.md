@@ -97,7 +97,7 @@ In this example, `root`, `root.0`, `root.0.2` and `root.0.2.b` are containers. H
 
 ### Text & Choices
 
-Text for dialogue lines is prefixed with "^". Text for choices is inside "ev" "str" "/str" "/ev" tags, meaning it is in "string evaluation mode." More on evaluation more later.
+Text for dialogue lines is prefixed with "^". Text for choices is inside "ev" "str" "/str" "/ev" tags, meaning it is in "string evaluation mode." More on evaluation mode later.
 
 String (prefixed with speaker name):
 
