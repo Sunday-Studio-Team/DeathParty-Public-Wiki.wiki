@@ -110,7 +110,7 @@ Two choices. The content in the `"*"` is address the choice redirects to. The `f
 
 ### Evaluation Mode and the Stack
 
-Sometimes, choices or blocks of text are conditional. In that case, the JSON directs us to conduct some stack operations to determine if the content is visible. `InkParser` stores the stack commands in a Dictionary and they are executed at runtime when the Ink singleton reads the `InkTree`.
+Sometimes, choices or blocks of text are conditional. In that case, the JSON directs us to conduct some stack operations to determine if the content is visible. `InkParser` stores the stack commands in an Array and they are executed at runtime when the Ink singleton reads the `InkTree`.
 
 This choice will only redirect to container `b` if `points >= 10`.
 
