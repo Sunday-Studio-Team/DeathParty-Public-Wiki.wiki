@@ -80,6 +80,6 @@ Most likely an `InteractionDetector` problem. If there is no `InteractionDetecto
 <a id="ink-parser"></a>
 ## Ink Parser Overview
 
-Hopefully you won't have to deal very often with bugs in the Ink parser. However, from time to time, things come up. The Ink JSON format has required me to do a lot of reverse-engineering to figure out what it's doing, so I'll put my main takeaways here, as well as a link to the official (and annoyingly vague) docs.
+Hopefully you won't have to deal very often with bugs in the Ink parser. However, from time to time, things come up. The Ink JSON format has required me to do a lot of reverse-engineering to figure out what it's doing, so I'll put my main takeaways here, as well as a [link to the official (and annoyingly vague) docs](https://github.com/inkle/ink/blob/master/Documentation/ink_JSON_runtime_format.md).
 
 
