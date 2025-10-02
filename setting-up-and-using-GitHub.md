@@ -5,7 +5,7 @@ this is a step-by-step guide on how to download the Godot project for the game a
 if you have any questions about anything or think parts of this could be explained clearer, ask in the programming chat and we can help 🤓
 # setup
 ## 1: create a GitHub account
-sign up to GitHub [here](https://github.com/signup) - this is the service we use to back up our game files
+sign up to GitHub [here](https://github.com/signup) - this is the service we use to back up and share our game files
 ## 2: put your GitHub username/email address in the thread
 send either your GitHub username or email address in the thread [here](https://discord.com/channels/1359297145911378000/1371272370697801808) and someone can invite you and give you permission to download the game files
 
@@ -55,4 +55,20 @@ now the project should load :D and it'll be in your project list when you open G
 # using GitHub
 with GitHub, we basically store all the previous versions of all our files, so the most important thing to know is it's almost impossible to mess anything up !
 
-don't be afraid to touch anything because we always have a backup in case something gets lost or broken :)
+don't be afraid to touch anything because we always have a backup in case something gets lost or broken :) and if you think you might have broken something or you're confused just let someone know in the programming chat and we should be able to fix it/help you 🤓
+
+## fetching, pulling
+to get new changes from other devs as they're added, click **Fetch Origin** in the top bar - this checks if there are new changes
+
+<img width="242" height="62" alt="image" src="https://github.com/user-attachments/assets/b7c24504-a542-4971-ac48-3e60975afff1" />
+
+if it does find new changes, that button will change to say **Pull**, and you can click it to download the latest version of all the files to your machine
+
+## commiting, pushing
+feel free to go into Godot and make changes and experiment with things - everything you do will only affect the version on your machine unless you click **commit** and then **push** in Github Desktop (so if you're just looking at the project for testing, please don't click those :p)
+
+<img width="343" height="205" alt="image" src="https://github.com/user-attachments/assets/8183128d-c30e-47b8-a3d6-47da5ea738c0" />
+
+if you change anything and want to get it back to how it was before your changes, right click up here and discard your changes - in general, it's good to do this before fetching/pulling if you see any changes in the list on the left
+
+<img width="326" height="101" alt="image" src="https://github.com/user-attachments/assets/5eb8b413-d1ca-4ece-a292-99499e0e75b7" />
