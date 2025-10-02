@@ -53,12 +53,12 @@ if there's a tickbox that says 'Edit now', tick that and click Import
 now the project should load :D and it'll be in your project list when you open Godot in the future 
 
 # using GitHub
-with GitHub, we basically store all the previous versions of all our files, so the most important thing to know is it's almost impossible to mess anything up !
+with GitHub, we basically store all the previous versions of all our files, so the most important thing to know is it's almost impossible to mess anything up very badly !
 
-don't be afraid to touch anything because we always have a backup in case something gets lost or broken :) and if you think you might have broken something or you're confused just let someone know in the programming chat and we should be able to fix it/help you 🤓
+try to be careful with what you click in GitHub Desktop, and ask if you're unsure about what something does, but don't be afraid to touch anything because we always have a backup in case something gets lost or broken :) and if you think you might have broken something or you're confused about anything just let someone know in the programming chat and we should be able to fix it/help you 🤓
 
 ## fetching, pulling
-to get new changes from other devs as they're added, click **Fetch Origin** in the top bar - this checks if there are new changes
+to get new changes from other devs, click **Fetch Origin** in the top bar - this checks if there are new changes
 
 <img width="242" height="62" alt="image" src="https://github.com/user-attachments/assets/b7c24504-a542-4971-ac48-3e60975afff1" />
 
