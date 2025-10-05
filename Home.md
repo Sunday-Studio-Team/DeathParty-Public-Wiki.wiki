@@ -3,6 +3,7 @@
 Sunday Studios Death Party wiki
 
 ## Content
+- [setting up and using github](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/setting-up-and-using-GitHub)
 - [Content Loader](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/ContentLoader)
 - [3D Object Viewer](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/3D-Object-Viewer)
 - [DialogueSystem for Programmers](https://github.com/Sunday-Studio-Team/DeathParty-Public-Wiki/wiki/DialogueSystem-for-Programmers)
