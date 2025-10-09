@@ -7,6 +7,8 @@ The FMOD Studio project is included in the repo in the fmod/ subfolder and it bu
 - **GlobalFmodBankLoader** loads the prebuilt FMOD bank files from the path specified in Advanced Settings > Fmod > General
 <img width="723" alt="image" src="https://github.com/user-attachments/assets/ce978e90-113f-4856-b5d9-9caa3b1a49d6" />
 
+- **Sounds** is a scene with some emitters for sounds which need to persist between scenes (or which would be awkward to emit from elsewhere)
+
 ### Listeners and Event Emitters
 The FMOD extension adds custom FmodEventEmitter and FmodListener nodes for audio which replace Godot's built-in AudioListener and AudioStreamPlayer nodes - they use some of the same methods like `play()` and `stop()`.
 ### Parameters
