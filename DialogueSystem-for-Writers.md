@@ -37,6 +37,8 @@ Remember: almost everything is case-sensitive! These commands access files in th
 
 Also, if an input requires **multiple words**, wrap it in **double quotes (")**. Example: /give_task "Multi Word Task Name"
 
+==**DO NOT INCLUDE THE SQUARE BRACKETS**==
+
 | Command | Functionality
 | ---- | ---- 
 | /give_item [item name] | Gives the player 1x item (if it is a valid item.)
