@@ -37,7 +37,7 @@ Remember: almost everything is case-sensitive! These commands access files in th
 
 Also, if an input requires **multiple words**, wrap it in **double quotes (")**. Example: /give_task "Multi Word Task Name"
 
-==**DO NOT INCLUDE THE SQUARE BRACKETS**==
+<mark>**DO NOT INCLUDE THE SQUARE BRACKETS**</mark>
 
 | Command | Functionality
 | ---- | ---- 
